@@ -1,0 +1,81 @@
+<style>
+    .header {
+        width: min(1680px, calc(100% - 16px));
+        margin: 24px auto 0;
+        padding: 22px 28px;
+        border-radius: 20px;
+        background: linear-gradient(120deg, #0d4f88 0%, #0f5fa8 58%, #0e8a92 100%);
+        color: white;
+        box-shadow: 0 16px 30px rgba(9, 53, 94, 0.28);
+        display: grid;
+        gap: 14px;
+    }
+
+    .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .header-badge {
+        background: rgba(255, 255, 255, 0.22);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 700;
+    }
+
+    .header h1 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: 0.02em;
+    }
+
+    .header p {
+        margin: 0;
+        opacity: 0.9;
+    }
+
+    .header-status {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(120px, 1fr));
+        gap: 10px;
+    }
+
+    .header-status div {
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .header-status strong {
+        display: block;
+        font-size: 15px;
+        margin-top: 2px;
+    }
+
+    @media (max-width: 800px) {
+        .header-status {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+<header class="header">
+    <div class="header-top">
+        <h1>Prefeitura de Palmas de Monte Alto</h1>
+        <span class="header-badge">Sistema de Cadastro</span>
+    </div>
+    <p>Painel de gestão de empreendedores, documentos e histórico de crédito municipal.</p>
+    <div class="header-status">
+        <div>Gestão<strong>Municipal</strong></div>
+        <div>Integração<strong>Digital</strong></div>
+        <div>Transparência<strong>Local</strong></div>
+    </div>
+</header>

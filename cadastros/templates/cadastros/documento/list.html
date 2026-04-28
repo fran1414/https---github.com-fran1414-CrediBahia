@@ -1,0 +1,117 @@
+{% extends "_base.html" %}
+
+{% block title %}Documentos{% endblock %}
+
+{% block content %}
+<style>
+    .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    .people-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 640px;
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+    }
+
+    .people-table th,
+    .people-table td {
+        padding: 14px 16px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .people-table th {
+        background: #eaf3f7;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+    }
+
+    .document-description {
+        color: #0f5fa8;
+        font-weight: 700;
+    }
+
+    .people-table tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .empty-state {
+        padding: 24px;
+        text-align: center;
+        color: var(--muted);
+    }
+</style>
+
+<div class="toolbar">
+    <div>
+        <h1 class="page-title">Documentos</h1>
+        <p class="page-subtitle">Gerencie os documentos dos empreendedores.</p>
+    </div>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="{% url 'empreendedor_list' %}" class="button button-secondary">Voltar a Empreendedores</a>
+    </div>
+</div>
+
+<div class="table-wrap card">
+    {% if documentos %}
+        <table class="people-table">
+            <thead>
+                <tr>
+                    <th>Descrição</th>
+                    <th>Empreendedor</th>
+                    <th>Data Upload</th>
+                    <th>Arquivo</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for documento in documentos %}
+                    <tr>
+                        <td><span class="document-description">{{ documento.descricao }}</span></td>
+                        <td>{{ documento.empreendedor.nome_razao_social }}</td>
+                        <td>{{ documento.data_upload|date:"d/m/Y H:i" }}</td>
+                        <td>
+                            {% if documento.arquivo %}
+                                <a href="{{ documento.arquivo.url }}" target="_blank" class="button button-secondary">Download</a>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <a href="{% url 'documento_detalhar' documento.id %}" class="button button-secondary">Detalhar</a>
+                                <a href="{% url 'documento_update' documento.id %}" class="button button-primary">Editar</a>
+                                <a href="{% url 'documento_delete' documento.id %}" class="button button-danger">Excluir</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty-state">Nenhum documento cadastrado ainda.</div>
+    {% endif %}
+</div>
+{% endblock %}

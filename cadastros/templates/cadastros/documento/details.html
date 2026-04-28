@@ -1,0 +1,82 @@
+{% extends "_base.html" %}
+
+{% block title %}Detalhes do Documento{% endblock %}
+
+{% block content %}
+<style>
+    .details-grid {
+        display: grid;
+        gap: 18px;
+        max-width: 900px;
+    }
+
+    .details-grid .info-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .details-grid .info-table th,
+    .details-grid .info-table td {
+        padding: 12px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+    }
+
+    .details-grid .info-table th {
+        width: 180px;
+        color: var(--muted);
+        white-space: nowrap;
+    }
+
+    .details-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+</style>
+
+<section class="details-grid">
+    <div>
+        <h1 class="page-title">Detalhes do Documento</h1>
+        <p class="page-subtitle">Veja as informações completas do documento.</p>
+    </div>
+
+    <div class="card">
+        <table class="info-table">
+            <tr>
+                <th>Descrição</th>
+                <td>{{ documento.descricao }}</td>
+            </tr>
+            <tr>
+                <th>Empreendedor</th>
+                <td>
+                    <a href="{% url 'empreendedor_detalhar' documento.empreendedor.id %}">
+                        {{ documento.empreendedor.nome_razao_social }}
+                    </a>
+                </td>
+            </tr>
+            <tr>
+                <th>Data de Upload</th>
+                <td>{{ documento.data_upload|date:"d/m/Y H:i" }}</td>
+            </tr>
+            <tr>
+                <th>Arquivo</th>
+                <td>
+                    {% if documento.arquivo %}
+                        <a href="{{ documento.arquivo.url }}" target="_blank" class="button button-secondary">Download</a>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+
+        <div class="details-actions" style="margin-top: 20px;">
+            <a href="{% url 'documento_update' documento.id %}" class="button button-primary">Editar</a>
+            <a href="{% url 'documento_delete' documento.id %}" class="button button-danger">Excluir</a>
+            <a href="{% url 'documento_list' %}" class="button button-secondary">Voltar</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

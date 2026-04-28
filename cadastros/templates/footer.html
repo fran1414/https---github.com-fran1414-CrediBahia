@@ -1,0 +1,33 @@
+<style>
+    .footer {
+        width: min(1680px, calc(100% - 16px));
+        margin: 0 auto 24px;
+        padding: 16px 20px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid #c6d8e1;
+        color: #446174;
+        text-align: left;
+        box-shadow: var(--shadow);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 14px;
+    }
+
+    .footer strong {
+        color: #11486f;
+    }
+
+    @media (max-width: 700px) {
+        .footer {
+            text-align: center;
+            justify-content: center;
+        }
+    }
+</style>
+<footer class="footer">
+    <span><strong>Prefeitura de Palmas de Monte Alto</strong> - módulo de gestão de empreendedores.</span>
+    <span>Ambiente interno para equipes municipais de atendimento e fiscalização.</span>
+</footer>

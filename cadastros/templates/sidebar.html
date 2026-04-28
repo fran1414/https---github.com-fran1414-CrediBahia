@@ -1,0 +1,65 @@
+<style>
+    .sidebar {
+        background: linear-gradient(180deg, #f7fbfd 0%, #e8f1f6 100%);
+        border: 1px solid #bfd3df;
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+        height: 100%;
+    }
+
+    .sidebar h2 {
+        margin: 0 0 14px;
+        font-size: 18px;
+        color: #12476b;
+    }
+
+    .sidebar small {
+        display: block;
+        margin: -6px 0 16px;
+        color: var(--muted);
+    }
+
+    .sidebar ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+    }
+
+    .sidebar a {
+        display: block;
+        padding: 12px 14px;
+        border-radius: 12px;
+        color: #0f3f61;
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid #d2e3ea;
+        font-weight: 700;
+    }
+
+    .sidebar a:hover {
+        border-color: rgba(15, 95, 168, 0.35);
+        background: rgba(15, 95, 168, 0.10);
+    }
+
+    .sidebar-note {
+        margin-top: 16px;
+        padding: 12px;
+        border-radius: 12px;
+        background: rgba(14, 138, 146, 0.12);
+        border: 1px solid rgba(14, 138, 146, 0.26);
+        font-size: 13px;
+        color: #0f3f61;
+    }
+</style>
+<aside class="sidebar">
+    <h2>Painel da Prefeitura</h2>
+    <small>Acesso rápido ao cadastro e controle de empreendedores</small>
+    <ul>
+        <li><a href="{% url 'empreendedor_list' %}">Empreendedores cadastrados</a></li>
+        <li><a href="{% url 'empreendedor_add' %}">Novo empreendedor</a></li>
+    </ul>
+    <div class="sidebar-note">Dica: mantenha CPF/CNPJ e documentos sempre atualizados para melhorar a gestão municipal.</div>
+</aside>

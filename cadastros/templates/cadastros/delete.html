@@ -1,0 +1,37 @@
+{% extends "_base.html" %}
+
+{% block title %}Excluir Empreendedor{% endblock %}
+
+{% block content %}
+<style>
+    .confirm-layout {
+        display: grid;
+        gap: 18px;
+        max-width: 680px;
+    }
+
+    .confirm-layout .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+</style>
+
+<section class="confirm-layout">
+    <div>
+        <h1 class="page-title">Excluir Empreendedor</h1>
+        <p class="page-subtitle">Confirme a remoção do registro.</p>
+    </div>
+
+    <div class="card">
+        <div class="alert alert-danger">Tem certeza que deseja deletar o empreendedor <strong>{{ empreendedor.nome_razao_social }}</strong>?</div>
+        <form method="post">
+            {% csrf_token %}
+            <div class="actions">
+                <button type="submit" class="button button-danger">Confirmar Exclusão</button>
+                <a href="{% url 'empreendedor_list' %}" class="button button-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

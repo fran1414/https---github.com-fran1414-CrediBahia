@@ -1,0 +1,96 @@
+{% extends "_base.html" %}
+
+{% block title %}Detalhes do Empreendedor{% endblock %}
+
+{% block content %}
+<style>
+    .details-grid {
+        display: grid;
+        gap: 18px;
+        max-width: 900px;
+    }
+
+    .details-grid .info-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .details-grid .info-table th,
+    .details-grid .info-table td {
+        padding: 12px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+    }
+
+    .details-grid .info-table th {
+        width: 180px;
+        color: var(--muted);
+        white-space: nowrap;
+    }
+
+    .details-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .details-section {
+        display: grid;
+        gap: 12px;
+    }
+</style>
+
+<section class="details-grid">
+    <div>
+        <h1 class="page-title">Detalhes do Empreendedor</h1>
+        <p class="page-subtitle">Veja as informações completas deste registro.</p>
+    </div>
+
+    <div class="card">
+        <div class="details-section">
+            <h2>{{ empreendedor.nome_razao_social }}</h2>
+            <table class="info-table">
+                <tr>
+                    <th>Tipo</th>
+                    <td>{{ empreendedor.get_tipo_display }}</td>
+                </tr>
+                <tr>
+                    <th>CPF / CNPJ</th>
+                    <td>{{ empreendedor.cpf_cnpj }}</td>
+                </tr>
+                <tr>
+                    <th>Email</th>
+                    <td>{{ empreendedor.email }}</td>
+                </tr>
+                <tr>
+                    <th>Telefone</th>
+                    <td>{{ empreendedor.telefone }}</td>
+                </tr>
+                <tr>
+                    <th>Renda Mensal</th>
+                    <td>R$ {{ empreendedor.renda_mensal }}</td>
+                </tr>
+                <tr>
+                    <th>Endereço</th>
+                    <td>{{ empreendedor.endereco }}</td>
+                </tr>
+                <tr>
+                    <th>Data de Cadastro</th>
+                    <td>{{ empreendedor.data_cadastro|date:"d/m/Y H:i" }}</td>
+                </tr>
+            </table>
+
+            <div class="details-actions">
+                <a href="{% url 'empreendedor_update' empreendedor.id %}" class="button button-primary">Editar</a>
+                <a href="{% url 'empreendedor_delete' empreendedor.id %}" class="button button-danger">Excluir</a>
+                <a href="{% url 'empreendedor_list' %}" class="button button-secondary">Voltar</a>
+                <a href="{% url 'documento_add' empreendedor.id %}" class="button button-secondary">Adicionar Documento</a>
+                <a href="{% url 'historico_add' empreendedor.id %}" class="button button-secondary">Adicionar Histórico</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+

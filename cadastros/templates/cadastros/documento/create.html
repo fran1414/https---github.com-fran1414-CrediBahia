@@ -1,0 +1,66 @@
+{% extends "_base.html" %}
+
+{% block title %}Cadastrar Documento{% endblock %}
+
+{% block content %}
+<style>
+    .form-layout {
+        display: grid;
+        gap: 18px;
+        max-width: 680px;
+    }
+
+    .form-layout form {
+        display: grid;
+        gap: 16px;
+    }
+
+    .form-layout form p {
+        margin: 0;
+        display: grid;
+        gap: 8px;
+    }
+
+    .form-layout input,
+    .form-layout select,
+    .form-layout textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid #c8dbe5;
+        font: inherit;
+        background: white;
+    }
+
+    .form-layout input:focus,
+    .form-layout select:focus,
+    .form-layout textarea:focus {
+        border-color: #0f5fa8;
+        outline: 2px solid rgba(15, 95, 168, 0.16);
+    }
+
+    .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+</style>
+
+<section class="form-layout">
+    <div>
+        <h1 class="page-title">Adicionar Documento</h1>
+        <p class="page-subtitle">Anexe um documento ao empreendedor selecionado.</p>
+    </div>
+
+    <div class="card">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button type="submit" class="button button-primary">Salvar</button>
+                <a href="{% url 'documento_list' %}" class="button button-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
